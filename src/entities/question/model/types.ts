@@ -1,13 +1,28 @@
 import { z } from 'zod';
 
 /** Runtime schema — also the source of the Question type (single source). */
-export const questionSchema = z.object({
-  id: z.string(),
-  prompt: z.string(),
-  options: z.array(z.string()).min(2),
-  correctIndex: z.number().int().nonnegative(),
-  funFact: z.string().optional(),
-});
+export const questionSchema = z
+  .object({
+    id: z.string(),
+    prompt: z.string(),
+    options: z.array(z.string()).min(2),
+    correctIndex: z.number().int().nonnegative(),
+    funFact: z.string().optional(),
+    /**
+     * Optional per-option note, aligned 1:1 with `options`. When the user picks
+     * an option, its note is shown as the reveal feedback (whether the pick was
+     * right or wrong), falling back to `funFact` when a note is absent.
+     */
+    optionNotes: z.array(z.string()).optional(),
+  })
+  .refine((q) => q.correctIndex < q.options.length, {
+    message: 'correctIndex must point at an existing option',
+    path: ['correctIndex'],
+  })
+  .refine((q) => !q.optionNotes || q.optionNotes.length === q.options.length, {
+    message: 'optionNotes must have exactly one entry per option',
+    path: ['optionNotes'],
+  });
 
 export type Question = z.infer<typeof questionSchema>;
 

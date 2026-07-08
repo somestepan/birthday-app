@@ -43,6 +43,14 @@ export function BirthdayQuiz({ onComplete }: Readonly<BirthdayQuizProps>) {
 
   const revealed = quiz.phase === 'revealed';
 
+  // Prefer a note tied to the option the user actually picked; otherwise fall
+  // back to the question's generic fun fact.
+  const chosenNote =
+    quiz.chosenIndex !== null
+      ? quiz.current.optionNotes?.[quiz.chosenIndex]
+      : undefined;
+  const feedback = chosenNote ?? quiz.current.funFact;
+
   return (
     <div className="flex flex-1 flex-col">
       <p className="mb-2 text-sm font-medium text-blush-300">
@@ -119,7 +127,7 @@ export function BirthdayQuiz({ onComplete }: Readonly<BirthdayQuizProps>) {
                     <span className="font-semibold">
                       {quiz.isCorrect ? 'Correct! ' : 'Aww, close! '}
                     </span>
-                    {quiz.current.funFact}
+                    {feedback}
                   </p>
                   <Button type="button" fullWidth onClick={handleNext}>
                     {quiz.index + 1 >= quiz.total ? 'See my score' : 'Next question'}

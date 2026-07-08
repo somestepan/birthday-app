@@ -2,7 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { Button, Screen } from '@/shared/ui';
 import { usePrefersReducedMotion } from '@/shared/hooks/usePrefersReducedMotion';
-import { ACCESS_PASSWORD, ACCESS_STORAGE_KEY } from '../config';
+import { ACCESS_STORAGE_KEY, isCorrectPassword } from '../config';
 
 export type AccessGateProps = {
   children: ReactNode;
@@ -29,9 +29,9 @@ export function AccessGate({ children }: Readonly<AccessGateProps>) {
 
   if (unlocked) return <>{children}</>;
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (value.trim() === ACCESS_PASSWORD) {
+    if (await isCorrectPassword(value)) {
       try {
         sessionStorage.setItem(ACCESS_STORAGE_KEY, '1');
       } catch {

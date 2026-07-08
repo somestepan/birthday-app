@@ -52,7 +52,13 @@ const rawQuestions: Question[] = [
       "Germany 🇩🇪",
       "France 🇫🇷",
     ],
-    correctIndex: 1,
+    correctIndex: 2,
+    optionNotes: [
+      "No, no — don’t stay here. Go grow and thrive in a free country.",
+      "Too expensive, too polarized — you don’t love this country, or Trump.",
+      "The perfect choice — and you’re going to do amazing things there!",
+      "Hmm, it’s pricey here — and Germany is closer and better anyway.",
+    ],
     funFact: "A master’s degree abroad — I can’t wait to cheer you on.",
   },
   {
