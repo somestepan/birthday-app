@@ -1,0 +1,69 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    Roboto, sans-serif;
+  --font-display: 'Playfair Display', 'Georgia', serif;
+
+  --color-night-900: #160d2b;
+  --color-night-800: #1b1033;
+  --color-night-700: #271a4d;
+  --color-blush-300: #ffb3d1;
+  --color-blush-400: #ff8fbf;
+  --color-blush-500: #ff5fa2;
+  --color-gold-300: #ffe39a;
+  --color-gold-400: #ffd166;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-night-900);
+  color: white;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Respect users who turned animations off in the app (see store + provider). */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Also honor the OS-level preference by default. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@utility safe-px {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+@utility safe-pt {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+@utility safe-pb {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
